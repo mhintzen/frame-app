@@ -1,0 +1,64 @@
+.mb-host{position:relative;width:100%;overflow:hidden;background:#1d1a17}
+.mb-stage{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;overflow:hidden;background:#1d1a17;color:#f6efe4;font:24px/1.35 system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+.mb-stage *{box-sizing:border-box}
+.mb-stage [hidden]{display:none!important}
+.mb-layer{position:absolute;left:0;top:0;width:1280px;height:800px}
+.mb-photo{object-fit:contain;opacity:0;transition:opacity .9s}
+.mb-photo.on{opacity:1}
+.mb-empty{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 160px;color:#cdbfa9;font-size:34px}
+.mb-ribbon{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;padding:60px 32px 24px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.mb-clock{font-size:52px;line-height:1;font-weight:300}
+.mb-status{font-size:22px;opacity:.85;margin-top:8px}
+.mb-actions{display:flex;gap:16px}
+.mb-stage button{font:inherit;color:#f6efe4;background:rgba(40,34,28,.82);border:1px solid rgba(246,239,228,.28);border-radius:40px;min-width:76px;height:76px;padding:0 28px;cursor:pointer}
+.mb-stage button.primary{background:#c8643c;border-color:#c8643c}
+.mb-stage button:disabled{opacity:.4}
+.mb-gear{position:absolute;right:20px;top:20px;opacity:.45}
+.mb-banner{position:absolute;left:50%;top:24px;transform:translateX(-50%);background:rgba(20,17,14,.9);padding:14px 28px;border-radius:32px;white-space:nowrap;max-width:1180px;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.mb-glow{pointer-events:none;opacity:0}
+.mb-glow.alert{animation:mb-pulse 2.8s ease-in-out infinite;box-shadow:inset 0 0 120px 30px #f2a65a}
+.mb-glow.tap{animation:mb-pulse 2s ease-in-out 3;box-shadow:inset 0 0 160px 50px #e8728a}
+@keyframes mb-pulse{0%,100%{opacity:.15}50%{opacity:1}}
+.mb-arrive{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.mb-stage .mb-arrive button{height:120px;border-radius:60px;padding:0 56px;font-size:36px}
+.mb-paper{background:#fbf6ec}
+.mb-canvas{position:absolute;left:0;top:0;touch-action:none}
+.mb-tools{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:12px}
+.mb-stage .mb-tools button{min-width:64px;height:64px;padding:0 20px;background:rgba(40,34,28,.94)}
+.mb-stage .mb-tools button.primary{background:#c8643c}
+.mb-stage .mb-tools button.swatch{min-width:56px;width:56px;height:56px;margin-top:4px;padding:0;border:4px solid rgba(40,34,28,.9)}
+.mb-stage .mb-tools button.sel{border-color:#f2a65a;box-shadow:0 0 0 4px #f2a65a}
+.mb-dot{display:inline-block;border-radius:50%;background:#f6efe4;vertical-align:middle}
+.mb-settings{background:#26211c;overflow:auto;padding:32px 120px;touch-action:auto;user-select:text;-webkit-user-select:text}
+.mb-settings h2{margin:0 0 16px;font-weight:500}
+.mb-settings label{display:block;margin:0 0 14px;font-size:20px}
+.mb-settings input,.mb-settings select{display:block;width:100%;font:inherit;padding:10px 14px;margin-top:4px;border-radius:10px;border:1px solid #6b5f50;background:#fbf6ec;color:#1d1a17}
+.mb-settings .row{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+
+.mb-stage .mb-song{position:absolute;left:32px;bottom:136px;display:flex;align-items:center;gap:18px;height:auto;max-width:640px;padding:12px 24px 12px 12px;border-radius:20px;text-align:left}
+.mb-song img{width:84px;height:84px;border-radius:10px;flex:none}
+.mb-words{display:flex;flex-direction:column;min-width:0;width:420px}
+.mb-words span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mb-who{font-size:17px;opacity:.7}
+.mb-title{font-size:26px}
+.mb-artist{font-size:19px;opacity:.85}
+.mb-bar{height:4px;margin-top:8px;border-radius:2px;background:rgba(246,239,228,.2)}
+.mb-bar span{display:block;height:4px;background:#f2a65a}
+.mb-stage .mb-song.big{flex-direction:column;align-items:center;left:390px;bottom:150px;width:500px;padding:28px;text-align:center}
+.mb-song.big img{width:300px;height:300px}
+.mb-corner{position:absolute;left:20px;top:20px;display:flex;gap:12px}
+.mb-stage .mb-corner button{height:56px;min-width:0;padding:0 22px;font-size:19px;opacity:.75}
+.mb-night{background:#000;display:flex;align-items:center;justify-content:center;font-size:150px;font-weight:200;color:#4a3626}
+
+.mb-away{position:absolute;right:24px;top:20px;padding:10px 22px;border-radius:18px;background:rgba(40,34,28,.75);text-align:right;pointer-events:none}
+.mb-away .mb-who{font-size:17px}
+.mb-now{font-size:28px;white-space:pre}
+.mb-call{background:rgba(20,17,14,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;padding:0 160px}
+.mb-call b{font-size:52px;font-weight:400}
+.mb-call .mb-row{display:flex;gap:20px}
+.mb-tag{position:absolute;right:32px;bottom:136px;padding:8px 20px;border-radius:24px;background:rgba(40,34,28,.75);font-size:19px}
+.mb-date{font:inherit;font-size:36px;padding:14px 24px;border-radius:14px;border:0;background:#fbf6ec;color:#1d1a17;user-select:text;-webkit-user-select:text}
+.mb-actions,.mb-corner,.mb-tag{transition:opacity .6s}
+.mb-stage.idle .mb-actions,.mb-stage.idle .mb-corner,.mb-stage.idle .mb-tag{opacity:0;pointer-events:none}
+.mb-more{position:absolute;z-index:2;right:32px;bottom:136px;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.mb-stage .mb-more button{height:68px;font-size:22px;background:rgba(40,34,28,.94)}

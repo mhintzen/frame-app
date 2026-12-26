@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Frame logs</title>
+<style>
+body{margin:0 auto;max-width:900px;padding:16px;font:15px/1.45 system-ui,sans-serif;background:#f5f0e8;color:#2b2521}
+input,button{font:inherit;padding:8px 10px;margin:0 6px 6px 0}
+h2{font-size:17px;margin:20px 0 4px}
+pre{white-space:pre-wrap;background:#fff;border-radius:8px;padding:10px;margin:0;font-size:13px}
+</style>
+</head>
+<body>
+<form id="f">
+<input id="broker" placeholder="Broker address" required>
+<input id="user" placeholder="Broker username">
+<input id="pass" type="password" placeholder="Broker password">
+<input id="pair" placeholder="Pair name" required>
+<button>Show logs</button>
+</form>
+<p id="note"></p>
+<h2 id="ha">Screen A</h2><pre id="a">Nothing yet.</pre>
+<h2 id="hb">Screen B</h2><pre id="b">Nothing yet.</pre>
+<script src="mqtt.min.js"></script>
+<script src="address.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  try { // same browser as a screen: fill in what it already knows
+    const c = JSON.parse(localStorage.getItem('mb-settings')) || {};
+    ['broker', 'user', 'pass', 'pair'].forEach((k) => { $(k).value = c[k] || ''; });
+  } catch (e) { /* type it in */ }
+  let client;
+  $('f').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (client) client.end(true);
+    const pair = $('pair').value.trim();
+    $('note').textContent = 'Connecting…';
+    client = window.mqtt.connect(window.MB.brokerAddress($('broker').value), { username: $('user').value || undefined, password: $('pass').value || undefined, reconnectPeriod: 4000 });
+    client.on('connect', () => { $('note').textContent = 'Connected.'; client.subscribe(['pair/' + pair + '/+/log', 'pair/' + pair + '/+/status']); });
+    client.on('error', (err) => { $('note').textContent = err.message; });
+    client.on('message', (topic, buf) => {
+      const parts = topic.split('/'), side = parts[2], kind = parts[3];
+      let msg;
+      try { msg = JSON.parse(buf.toString()); } catch (x) { return; }
+      if (side !== 'a' && side !== 'b') return;
+      if (kind === 'status') {
+        $('h' + side).textContent = 'Screen ' + side.toUpperCase() + (msg.online ? ' (on)' : ' (off)');
+      } else if (Array.isArray(msg.lines)) {
+        $(side).textContent = msg.lines.slice().reverse().map((l) =>
+          new Date(l.at).toLocaleString() + '  ' + l.text + (l.times ? '  (×' + l.times + ')' : '')).join('\n') || 'Nothing yet.';
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
